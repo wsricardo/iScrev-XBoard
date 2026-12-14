@@ -1,5 +1,6 @@
-const CACHE_NAME = 'xboard-cache-v3.1.0';
+const CACHE_NAME = 'xboard-cache-v3.2.0';
 const urlsToCache = [
+  './',
   './index.html',
   './manifest.json',
   './css/style.css',
@@ -9,6 +10,8 @@ const urlsToCache = [
   './icons/icon.ico',
   './js/app.js',
   './js/libs/jspdf.umd.min.js',
+  './js/libs/pdf.min.js',
+  './js/libs/pdf.worker.min.js',
   './js/core/canvas-engine.js',
   './js/core/history.js',
   './js/services/storage.js',
@@ -43,19 +46,26 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+  if (!event.request.url.startsWith('http')) return;
+  if (event.request.headers.has('range')) return;
 
   event.respondWith(
     caches.open(CACHE_NAME).then(cache => {
-      return cache.match(event.request).then(response => {
+      return cache.match(event.request).then(cachedResponse => {
         const fetchPromise = fetch(event.request).then(networkResponse => {
           if (networkResponse && networkResponse.status === 200) {
             cache.put(event.request, networkResponse.clone());
           }
           return networkResponse;
         }).catch(() => {
-          // Fallback silencioso offline
+          if (cachedResponse) return cachedResponse;
+          if (event.request.mode === 'navigate') {
+            return cache.match('./index.html').then(idx => idx || Response.error());
+          }
+          return Response.error();
         });
-        return response || fetchPromise;
+
+        return cachedResponse || fetchPromise;
       });
     })
   );

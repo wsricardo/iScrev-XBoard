@@ -43,8 +43,9 @@ class PWAManager {
   }
 
   registerServiceWorker() {
-    if ('serviceWorker' in navigator) {
-      // O registro agora eh feito aqui em vez de no index.html diretamente
+    const isWebOrigin = window.location.protocol === 'https:' || window.location.protocol === 'http:';
+    if ('serviceWorker' in navigator && isWebOrigin) {
+      // O registro agora eh feito apenas aqui para evitar chamadas concorrentes e falhas no Electron
       navigator.serviceWorker.register('./sw.js').then(registration => {
 
         // Verifica atualizações silenciosas em background

@@ -67,6 +67,7 @@
 
 #dialog-content {
   flex: 1;
+  min-height: 0;
   padding: 20px;
   overflow: auto;
   display: flex;
@@ -79,8 +80,209 @@
 #dialog-content video {
   width: 100%;
   height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   border: none;
   border-radius: 8px;
+}
+
+/* Visualizador de Midia (PDF e Video) */
+.media-menu-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  gap: 16px;
+  text-align: center;
+  color: #ccc;
+  padding: 16px;
+}
+
+.media-primary-btn {
+  padding: 14px 24px;
+  font-size: 1.1rem;
+  background: #17a2b8;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.media-primary-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.media-viewer-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  gap: 10px;
+}
+
+.media-viewer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.media-bar-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.media-bar-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.2s;
+}
+
+.media-bar-btn:hover:not(:disabled) {
+  background: rgba(122, 162, 247, 0.35);
+}
+
+.media-bar-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.media-page-info,
+.media-file-label {
+  font-size: 0.85rem;
+  color: #ddd;
+  padding: 0 4px;
+}
+
+.media-file-label {
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdf-viewport {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: auto;
+  background: #2b2d3c;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.pdf-render-canvas {
+  display: block;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+}
+
+.pdf-fallback-iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  background: #fff;
+  border: none;
+  border-radius: 8px;
+}
+
+.video-viewport {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.video-viewport video {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: #000;
+  outline: none;
+}
+
+.media-status-banner {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  text-align: center;
+  max-width: 90%;
+}
+
+.media-status-banner.hint {
+  background: rgba(122, 162, 247, 0.2);
+  border: 1px solid rgba(122, 162, 247, 0.4);
+  color: #e0e8ff;
+}
+
+.media-status-banner.error {
+  background: rgba(220, 53, 69, 0.25);
+  border: 1px solid rgba(220, 53, 69, 0.6);
+  color: #ffd6da;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .glass-dialog {
+    width: 95vw;
+    height: 88vh;
+    max-height: calc(100dvh - 20px);
+  }
+
+  #dialog-content {
+    padding: 10px;
+  }
+
+  .media-viewer-bar {
+    padding: 6px 8px;
+    justify-content: center;
+  }
+
+  .media-file-label {
+    max-width: 100%;
+  }
 }
 
 /* Botoes Administrativos */

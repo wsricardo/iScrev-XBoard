@@ -1,3 +1,15 @@
+// Polyfill defensivo para Promise.withResolvers em navegadores mais antigos
+if (typeof Promise.withResolvers !== 'function') {
+    Promise.withResolvers = function () {
+        let resolve, reject;
+        const promise = new Promise((res, rej) => {
+            resolve = res;
+            reject = rej;
+        });
+        return { promise, resolve, reject };
+    };
+}
+
 import { BackgroundManager } from "./modules/background-manager.js";
 import { UIManager } from "./modules/ui-manager.js";
 import { CanvasEngine } from "./core/canvas-engine.js";
@@ -40,16 +52,3 @@ window.addEventListener('load', () => {
     window.PWAManager = new PWAManager();
 
 });
-
-// app.js (ou main.js)
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-            .then(registration => {
-                console.log('Service Worker registrado com sucesso:', registration.scope);
-            })
-            .catch(error => {
-                console.error('Falha ao registrar o Service Worker:', error);
-            });
-    });
-}

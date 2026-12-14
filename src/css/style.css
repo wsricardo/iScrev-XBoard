@@ -110,13 +110,15 @@ body, html {
   transform: scale(1.1);
 }
 
-/* Indicador de PDF Aberto/Minimizado */
-.has-pdf {
+/* Indicador de PDF/Video Aberto/Minimizado */
+.has-pdf,
+.has-video {
   position: relative;
   background: rgba(23, 162, 184, 0.4) !important;
   border-color: #17a2b8 !important;
 }
-.has-pdf::after {
+.has-pdf::after,
+.has-video::after {
   content: '';
   position: absolute;
   top: 2px;
